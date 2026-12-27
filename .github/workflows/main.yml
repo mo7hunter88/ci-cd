@@ -15,4 +15,7 @@ jobs:
         
       - name: Checkout repos
         uses: actions/checkout@v6.1.0
+
+      - name: list reps
+        run: ls -al
       
