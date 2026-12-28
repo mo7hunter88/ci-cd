@@ -29,3 +29,14 @@ jobs:
           uname -a
           ls -al
 
+      - name: Read My Secret
+        env:
+          MY_SECRETS: ${{ secrets.MY_SECRETS }}
+        run: |
+          if [ -n "$MY_SECRETS" ]; then
+            echo "Secret loaded successfully!"
+          else
+            echo "Secret is missing!"
+            exit 1
+          fi
+
