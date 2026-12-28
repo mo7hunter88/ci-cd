@@ -13,14 +13,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Print welcome message
-        run: echo "That's Right"
+      - name: Print Some commands
+        run: |
+         - whoami
+         - uname -a
+         - ls -al
 
-      - name: Print username
-        run: whoami
-
-      - name: Print machine info
-        run: uname -a
-        
-      - name: listing files and directories
-        run: ls -al
