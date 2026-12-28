@@ -6,15 +6,21 @@ on:
       - main
 
 jobs:
-  checkout: 
+  checkout:
     runs-on: ubuntu-latest
-    
+
     steps:
-       - name: checkout
-         uses: actions/checkout@v6.1.0
+      - name: Checkout
+        uses: actions/checkout@v6
 
-       - name: print welcome message
-         run: echo "THats Right"
-       
+      - name: Print welcome message
+        run: echo "That's Right"
 
-  
+      - name: Print username
+        run: whoami
+
+      - name: Print machine info
+        run: uname -a
+        
+      - name: listing files and directories
+        run: ls -al
