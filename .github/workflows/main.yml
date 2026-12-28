@@ -1,4 +1,5 @@
-name: "Workflow testing"
+env:
+  AppName: infraguard
 
 on:
   push:
@@ -7,11 +8,19 @@ on:
 
 jobs:
   checkout:
+    env:
+      AppName: FromJops
+  
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - name: Print app name
+        env:
+           AppName: FromStep
+        run: echo "This is My $AppName"
 
       - name: Print Some commands
         run: |
