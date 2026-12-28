@@ -8,14 +8,17 @@ on:
 
 jobs:
   checkout:
-    env:
-      AppName: FromJops
-  
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - name: test GITHUB_ENV
+        run: echo "VERS=1.0.4" >> "$GITHUB_ENV" 
+      
+      - name: test GITHUB_ENV
+        run: echo "$VERS "
 
       - name: Print app name
         run: echo "This is My $AppName"
