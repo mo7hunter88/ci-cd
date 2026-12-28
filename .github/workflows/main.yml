@@ -15,7 +15,7 @@ jobs:
 
       - name: Print Some commands
         run: |
-         - whoami
-         - uname -a
-         - ls -al
+          whoami
+          uname -a
+          ls -al
 
