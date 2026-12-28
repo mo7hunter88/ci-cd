@@ -1,5 +1,4 @@
-env:
-  AppName: infraguard
+name: Workflow Commands Practice
 
 on:
   push:
@@ -7,36 +6,23 @@ on:
       - main
 
 jobs:
-  checkout:
+  practice:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+      - name: Set Environment Variable
+        run: echo "APP_NAME=InfraGuard" >> "$GITHUB_ENV"
 
-      - name: test GITHUB_ENV
-        run: echo "VERS=1.0.4" >> "$GITHUB_ENV" 
-      
-      - name: test GITHUB_ENV
-        run: echo "$VERS "
-
-      - name: Print app name
-        run: echo "This is My $AppName"
-
-      - name: Print Some commands
+      - name: Read Environment Variable
         run: |
-          whoami
-          uname -a
-          ls -al
+          echo "Application: $APP_NAME"
 
-      - name: Read My Secret
-        env:
-          MY_SECRETS: ${{ secrets.MY_SECRETS }}
-        run: |
-          if [ -n "$MY_SECRETS" ]; then
-            echo "Secret loaded successfully!"
-          else
-            echo "Secret is missing!"
-            exit 1
-          fi
+      - name: Add Mask
+        run: echo "::add-mask::MY-SENSITIVE-VALUE"
+        
 
+      - name: Print Warning
+        run: echo "::warning::This is a warning message"
+
+      - name: Create Summary
+        run: echo "## Build Completed Successfully" >> "$GITHUB_STEP_SUMMARY"
