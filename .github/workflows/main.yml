@@ -1,22 +1,20 @@
-name: First ci-cd Project
+name: "Workflow testing"
 
 on:
   push:
     branches:
       - main
-  workflow_dispatch:
 
-jobs: 
-  ex-job:
+jobs:
+  checkout: 
     runs-on: ubuntu-latest
-
+    
     steps:
-      - name: Print Welcome messages
-        run: echo "welcome there "
-        
-      - name: Checkout repos
-        uses: actions/checkout@v6.1.0
+       - name: checkout
+         uses: actions/checkout@v6.1.0
 
-      - name: list reps
-        run: ls -al
-      
+       - name: print welcome message
+         run: echo "THats Right"
+       
+
+  
